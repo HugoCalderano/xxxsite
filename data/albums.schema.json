@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AlbumsData",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "year", "cover", "songs"],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "year": { "type": "string", "minLength": 1 },
+      "cover": { "type": "string", "minLength": 1 },
+      "songs": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["title", "duration", "youtubeId", "lyrics"],
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "duration": { "type": "string", "pattern": "^[0-9]{1,2}:[0-5][0-9]$" },
+            "youtubeId": { "type": "string", "minLength": 0 },
+            "lyrics": { "type": "string", "minLength": 1 },
+            "trackId": { "type": "string" },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+            "lastSource": { "type": "string" },
+            "updatedAt": { "type": "string" }
+          },
+          "additionalProperties": true
+        }
+      }
+    },
+    "additionalProperties": true
+  }
+}
